@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Glasgow Adultos · Móvil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --primary-strong: #1d4ed8;
+      --accent-ok: #16a34a;
+      --accent-warn: #ea580c;
+      --accent-bad: #dc2626;
+      --text-main: #0f172a;
+      --text-soft: #64748b;
+      --border-soft: #e2e8f0;
+      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #e0f2fe 0, #f8fafc 50%, #eef2ff 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 10px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 25% 20%, #bfdbfe, #60a5fa 50%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #eff6ff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header-text h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .header-text span {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .chip {
+      margin-top: 2px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      font-size: 0.78rem;
+      border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 10px 10px 12px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      margin-bottom: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .card-header h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary-strong);
+      border: 1px solid #bfdbfe;
+    }
+
+    .param {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      padding: 8px 8px 6px;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #f9fafb 0, #ffffff 60%);
+    }
+
+    .param-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .param-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .param-title span.icon {
+      font-size: 1.1rem;
+    }
+
+    .param-title span.label {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .param-pill {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+    }
+
+    .param-score-label {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #ffffff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.12s ease-out;
+    }
+
+    .option:hover {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .option-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+    }
+
+    .option-main span.text {
+      font-weight: 600;
+    }
+
+    .option-main span.score {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .nt-row {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .btn-nt {
+      border-radius: 999px;
+      border: 1px dashed #cbd5f5;
+      padding: 3px 8px;
+      background: #eef2ff;
+      color: #4b5563;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .btn-nt.active {
+      border-style: solid;
+      border-color: var(--primary-strong);
+      background: #dbeafe;
+      color: var(--primary-strong);
+    }
+
+    .result-main {
+      background: linear-gradient(135deg, #dbeafe 0, #eff6ff 50%, #fefce8 100%);
+      border-radius: 18px;
+      padding: 10px 9px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-labels {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .score-labels h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #1e293b;
+    }
+
+    .score-detail {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .score-number {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .severity-chip {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5f5;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .sev-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .sev-dot.mild { color: var(--accent-ok); background: var(--accent-ok); }
+    .sev-dot.moderate { color: #eab308; background: #eab308; }
+    .sev-dot.severe { color: var(--accent-bad); background: var(--accent-bad); }
+
+    .severity-label {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+
+    .chip-small {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-small span.key {
+      color: var(--text-soft);
+    }
+
+    .chip-small span.val {
+      font-weight: 600;
+    }
+
+    .ranges {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .range-card {
+      flex: 1;
+      border-radius: 14px;
+      padding: 6px 6px 5px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    .range-card h4 {
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .range-card p {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .range-card.mild {
+      border-color: var(--accent-ok);
+      background: #dcfce7;
+    }
+
+    .range-card.moderate {
+      border-color: #eab308;
+      background: #fef9c3;
+    }
+
+    .range-card.severe {
+      border-color: var(--accent-bad);
+      background: #fee2e2;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .btn-reset {
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #dbeafe;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 520px) {
+      .app {
+        max-width: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- CABECERA -->
+    <section class="header-card">
+      <div class="avatar">🧠</div>
+      <div class="header-text">
+        <h1>Glasgow Adultos</h1>
+        <span>Escala rápida para guardia</span>
+        <div class="chip">
+          <span class="chip-dot"></span>
+          3–15 · EVM
+        </div>
+      </div>
+    </section>
+
+    <!-- PARÁMETROS -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Seleccione respuestas</h2>
+        <span class="badge">Mejor respuesta</span>
+      </div>
+
+      <!-- OJOS -->
+      <article class="param">
+        <div class="param-head">
+          <div class="param-title">
+            <span class="icon">👁️</span>
+            <span class="label">Apertura ocular</span>
+            <span class="param-pill">E</span>
+          </div>
+          <div class="param-score-label" data-score-label="E">1–4</div>
+        </div>
+        <div class="options">
+          <label class="option">
+            <input type="radio" class="radio" name="eyes" value="4" data-label="Espontánea">
+            <div class="option-main">
+              <span class="text">Espontánea</span>
+              <span class="score">4</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="eyes" value="3" data-label="Al llamado">
+            <div class="option-main">
+              <span class="text">Al llamado</span>
+              <span class="score">3</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="eyes" value="2" data-label="Al dolor">
+            <div class="option-main">
+              <span class="text">Al dolor</span>
+              <span class="score">2</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="eyes" value="1" data-label="Sin respuesta">
+            <div class="option-main">
+              <span class="text">No abre</span>
+              <span class="score">1</span>
+            </div>
+          </label>
+        </div>
+        <div class="nt-row">
+          <button type="button" class="btn-nt" data-nt="eyes">NT ojos</button>
+          <span>Edema, vendaje…</span>
+        </div>
+      </article>
+
+      <!-- VERBAL -->
+      <article class="param">
+        <div class="param-head">
+          <div class="param-title">
+            <span class="icon">💬</span>
+            <span class="label">Respuesta verbal</span>
+            <span class="param-pill">V</span>
+          </div>
+          <div class="param-score-label" data-score-label="V">1–5</div>
+        </div>
+        <div class="options">
+          <label class="option">
+            <input type="radio" class="radio" name="verbal" value="5" data-label="Orientado">
+            <div class="option-main">
+              <span class="text">Orientado</span>
+              <span class="score">5</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="verbal" value="4" data-label="Confuso">
+            <div class="option-main">
+              <span class="text">Confuso</span>
+              <span class="score">4</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="verbal" value="3" data-label="Palabras">
+            <div class="option-main">
+              <span class="text">Palabras</span>
+              <span class="score">3</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="verbal" value="2" data-label="Sonidos">
+            <div class="option-main">
+              <span class="text">Sonidos</span>
+              <span class="score">2</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="verbal" value="1" data-label="Sin respuesta">
+            <div class="option-main">
+              <span class="text">Silencio</span>
+              <span class="score">1</span>
+            </div>
+          </label>
+        </div>
+        <div class="nt-row">
+          <button type="button" class="btn-nt" data-nt="verbal">NT verbal</button>
+          <span>Intubado, traqueo…</span>
+        </div>
+      </article>
+
+      <!-- MOTORA -->
+      <article class="param">
+        <div class="param-head">
+          <div class="param-title">
+            <span class="icon">✋</span>
+            <span class="label">Respuesta motora</span>
+            <span class="param-pill">M</span>
+          </div>
+          <div class="param-score-label" data-score-label="M">1–6</div>
+        </div>
+        <div class="options">
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="6" data-label="Órdenes">
+            <div class="option-main">
+              <span class="text">Obedece órdenes</span>
+              <span class="score">6</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="5" data-label="Localiza">
+            <div class="option-main">
+              <span class="text">Localiza dolor</span>
+              <span class="score">5</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="4" data-label="Retira">
+            <div class="option-main">
+              <span class="text">Retira al dolor</span>
+              <span class="score">4</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="3" data-label="Flexión (decorticación)">
+            <div class="option-main">
+              <span class="text">Flexión (decort.)</span>
+              <span class="score">3</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="2" data-label="Extensión (descerebración)">
+            <div class="option-main">
+              <span class="text">Extensión (descer.)</span>
+              <span class="score">2</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="radio" class="radio" name="motor" value="1" data-label="Sin respuesta">
+            <div class="option-main">
+              <span class="text">Sin respuesta</span>
+              <span class="score">1</span>
+            </div>
+          </label>
+        </div>
+        <div class="nt-row">
+          <button type="button" class="btn-nt" data-nt="motor">NT motora</button>
+          <span>Bloqueo, yeso…</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESULTADO -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Resultado</h2>
+        <span class="badge">Cálculo automático</span>
+      </div>
+
+      <div class="result-main">
+        <div class="score-row">
+          <div class="score-labels">
+            <h3>Puntaje total GCS</h3>
+            <div class="score-detail" id="score-detail">
+              Elija E, V y M.
+            </div>
+          </div>
+          <div class="score-number" id="total-score">—</div>
+        </div>
+
+        <div class="severity-chip" id="severity-chip">
+          <div class="sev-dot mild"></div>
+          <span class="severity-label" id="severity-label">Sin clasificar</span>
+        </div>
+
+        <div class="chips-row">
+          <div class="chip-small">
+            <span class="key">E</span>
+            <span class="val" id="E-breakdown">—</span>
+          </div>
+          <div class="chip-small">
+            <span class="key">V</span>
+            <span class="val" id="V-breakdown">—</span>
+          </div>
+          <div class="chip-small">
+            <span class="key">M</span>
+            <span class="val" id="M-breakdown">—</span>
+          </div>
+          <div class="chip-small">
+            <span class="key">Clasif.</span>
+            <span class="val" id="severity-short">—</span>
+          </div>
+        </div>
+
+        <div class="ranges">
+          <div class="range-card mild">
+            <h4>13–15</h4>
+            <p>Leve</p>
+          </div>
+          <div class="range-card moderate">
+            <h4>9–12</h4>
+            <p>Moderado</p>
+          </div>
+          <div class="range-card severe">
+            <h4>3–8</h4>
+            <p>Grave</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-reset" id="btn-reset">
+          Limpiar
+        </button>
+      </div>
+
+      <p class="disclaimer">
+        GCS adulto clásico: E 1–4, V 1–5, M 1–6, total 3–15; leve 13–15, moderado 9–12, grave 3–8.
+      </p>
+    </section>
+  </div>
+
+  <!-- Sonidos generados por Web Audio -->
+  <script>
+    const state = {
+      eyes: { value: null, label: null, nt: false },
+      verbal: { value: null, label: null, nt: false },
+      motor: { value: null, label: null, nt: false }
+    };
+
+    const radios = document.querySelectorAll('.radio');
+    const options = document.querySelectorAll('.option');
+    const ntButtons = document.querySelectorAll('.btn-nt');
+
+    const totalScoreEl = document.getElementById('total-score');
+    const scoreDetail = document.getElementById('score-detail');
+    const severityChip = document.getElementById('severity-chip');
+    const severityLabel = document.getElementById('severity-label');
+    const severityShort = document.getElementById('severity-short');
+    const eBreakdown = document.getElementById('E-breakdown');
+    const vBreakdown = document.getElementById('V-breakdown');
+    const mBreakdown = document.getElementById('M-breakdown');
+    const scoreLabels = {
+      E: document.querySelector('[data-score-label="E"]'),
+      V: document.querySelector('[data-score-label="V"]'),
+      M: document.querySelector('[data-score-label="M"]')
+    };
+    const resetBtn = document.getElementById('btn-reset');
+
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playClick() {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 600;
+      gain.gain.value = 0.07;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function playSiren() {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      gain.gain.value = 0.08;
+
+      let start = audioCtx.currentTime;
+      let duration = 1.4;
+      for (let i = 0; i < 6; i++) {
+        const t = start + i * (duration / 6);
+        const f = (i % 2 === 0) ? 700 : 1000;
+        osc.frequency.setValueAtTime(f, t);
+      }
+      osc.start();
+      osc.stop(start + duration);
+    }
+
+    function updateSelectedStyles() {
+      options.forEach(o => o.classList.remove('selected'));
+      radios.forEach(r => {
+        if (r.checked) {
+          r.closest('.option').classList.add('selected');
+        }
+      });
+    }
+
+    function computeTotal() {
+      let total = 0;
+      let count = 0;
+      ['eyes', 'verbal', 'motor'].forEach(key => {
+        if (!state[key].nt && state[key].value !== null) {
+          total += state[key].value;
+          count += 1;
+        }
+      });
+      return count === 3 ? total : (count > 0 ? total : null);
+    }
+
+    function classifySeverity(score) {
+      if (score === null) {
+        return { label: 'Sin clasificar', class: 'mild', short: '—' };
+      }
+      if (score <= 8) {
+        return { label: 'Grave (3–8)', class: 'severe', short: 'Grave' };
+      } else if (score >= 9 && score <= 12) {
+        return { label: 'Moderado (9–12)', class: 'moderate', short: 'Moderado' };
+      } else {
+        return { label: 'Leve (13–15)', class: 'mild', short: 'Leve' };
+      }
+    }
+
+    function updateUI(playAlarmIfSevere = false) {
+      const total = computeTotal();
+      const e = state.eyes;
+      const v = state.verbal;
+      const m = state.motor;
+
+      eBreakdown.textContent = e.nt ? 'NT' : (e.value !== null ? `${e.value}` : '—');
+      vBreakdown.textContent = v.nt ? 'NT' : (v.value !== null ? `${v.value}` : '—');
+      mBreakdown.textContent = m.nt ? 'NT' : (m.value !== null ? `${m.value}` : '—');
+
+      scoreLabels.E.textContent = e.nt ? 'NT' : '1–4';
+      scoreLabels.V.textContent = v.nt ? 'NT' : '1–5';
+      scoreLabels.M.textContent = m.nt ? 'NT' : '1–6';
+
+      if (total === null) {
+        totalScoreEl.textContent = '—';
+        scoreDetail.textContent = 'Elija E, V y M para ver el puntaje.';
+        severityLabel.textContent = 'Sin clasificar';
+        severityShort.textContent = '—';
+        const dot = severityChip.querySelector('.sev-dot');
+        dot.className = 'sev-dot mild';
+        return;
+      }
+
+      totalScoreEl.textContent = total;
+      const eTxt = e.nt ? 'E NT' : (e.value !== null ? 'E' + e.value : 'E—');
+      const vTxt = v.nt ? 'V NT' : (v.value !== null ? 'V' + v.value : 'V—');
+      const mTxt = m.nt ? 'M NT' : (m.value !== null ? 'M' + m.value : 'M—');
+      scoreDetail.textContent = `GCS ${total} = ${eTxt} · ${vTxt} · ${mTxt}.`;
+
+      const sev = classifySeverity(total);
+      severityLabel.textContent = sev.label;
+      severityShort.textContent = sev.short;
+      const dot = severityChip.querySelector('.sev-dot');
+      dot.className = 'sev-dot ' + sev.class;
+
+      if (playAlarmIfSevere && sev.class === 'severe') {
+        playSiren();
+      }
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        const group = radio.name;
+        const value = parseInt(radio.value, 10);
+        const label = radio.getAttribute('data-label') || '';
+
+        state[group].value = value;
+        state[group].label = label;
+        state[group].nt = false;
+
+        ntButtons.forEach(btn => {
+          if (btn.getAttribute('data-nt') === group) {
+            btn.classList.remove('active');
+          }
+        });
+
+        playClick();
+        updateSelectedStyles();
+        updateUI(true);
+      });
+    });
+
+    ntButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-nt');
+        state[target].nt = !state[target].nt;
+
+        if (state[target].nt) {
+          document.querySelectorAll(`input[name="${target}"]`).forEach(r => {
+            r.checked = false;
+          });
+          state[target].value = null;
+          state[target].label = null;
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+
+        playClick();
+        updateSelectedStyles();
+        updateUI(true);
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      ['eyes', 'verbal', 'motor'].forEach(key => {
+        state[key].value = null;
+        state[key].label = null;
+        state[key].nt = false;
+      });
+      document.querySelectorAll('.radio').forEach(r => r.checked = false);
+      ntButtons.forEach(btn => btn.classList.remove('active'));
+      playClick();
+      updateSelectedStyles();
+      updateUI(false);
+    });
+
+    updateUI(false);
+  </script>
+</body>
+</html>
